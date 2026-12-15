@@ -28,6 +28,16 @@ spire-server:
       tag: "0.8.1"
     className: dir-spire
 
+  # The same stale bash image as the agent helpers below, here behind the
+  # chart's Helm test pods. They never run in this deployment, but the
+  # vulnerability scan resolves its targets from the rendered chart, so they
+  # are reported all the same.
+  tests:
+    bash:
+      image:
+        # renovate: datasource=docker depName=cgr.dev/chainguard/bash
+        tag: "latest@sha256:8025e1eca3db5d56a2d9c36383ed7d58d474e2cd2eb1c6a8a4124811a3d89430"
+
 # This dev environment uses X.509 SPIFFE identities plus Dex/GitHub OIDC.
 # Disable the SPIRE OIDC discovery provider until upstream ships a helper image
 # without the currently open high/critical Trivy findings.
@@ -35,6 +45,26 @@ spire-agent:
   image:
     # renovate: datasource=docker depName=ghcr.io/spiffe/spire-agent
     tag: "1.16.0"
+
+  # The chart hardcodes the digest of the bash image behind its helper
+  # containers and only refreshes it on a chart release, so the image ages out
+  # between releases while Chainguard keeps rebuilding it. Pinning the digest
+  # here puts it under Renovate, which follows those rebuilds on its own.
+  # The chart builds the reference as "<registry>/<repository>:<tag>" and has no
+  # separate digest field, so the digest has to ride along in the tag.
+  #
+  # socketAlternate runs today; fsGroupFix only renders when the agent runs as
+  # non-root, and is pinned too so enabling that does not bring the stale image
+  # back.
+  socketAlternate:
+    image:
+      # renovate: datasource=docker depName=cgr.dev/chainguard/bash
+      tag: "latest@sha256:8025e1eca3db5d56a2d9c36383ed7d58d474e2cd2eb1c6a8a4124811a3d89430"
+
+  fsGroupFix:
+    image:
+      # renovate: datasource=docker depName=cgr.dev/chainguard/bash
+      tag: "latest@sha256:8025e1eca3db5d56a2d9c36383ed7d58d474e2cd2eb1c6a8a4124811a3d89430"
 
 spiffe-oidc-discovery-provider:
   enabled: false
