@@ -45,11 +45,16 @@
         "/^applications/[^/]+/[^/]+/values\\.yaml$/"
       ],
       "matchStrings": [
-        "(?m)^\\s*#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(?:\\s+versioning=(?<versioning>\\S+))?\\s*\\r?\\n\\s*tag:\\s+\"?(?<currentValue>[^\"\\s]+)\"?(?:\\s*\\r?\\n\\s*digest:\\s+\"?(?<currentDigest>sha256:[a-f0-9]+)\"?)?"
+        "(?m)^\\s*#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(?:\\s+versioning=(?<versioning>\\S+))?\\s*\\r?\\n\\s*tag:\\s+\"?(?<currentValue>[^\"@\\s]+)\"?[ \\t]*\\r?$(?:\\r?\\n\\s*digest:\\s+\"?(?<currentDigest>sha256:[a-f0-9]+)\"?)?",
+        "(?m)^\\s*#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)(?:\\s+versioning=(?<versioning>\\S+))?\\s*\\r?\\n\\s*tag:\\s+\"?(?<currentValue>[^\"@\\s]+)@(?<currentDigest>sha256:[a-f0-9]+)\"?[ \\t]*\\r?$"
       ],
       "description": [
         "Image tag, and optional digest, in Helm values, named by the '# renovate:' comment above it.",
-        "Most pins here set only the tag and take the repository from the chart, so the comment names the image."
+        "Most pins here set only the tag and take the repository from the chart, so the comment names the image.",
+        "The second pattern covers charts that build the reference as '<repository>:<tag>' and offer no",
+        "separate digest field, so the digest has to be carried in the tag as 'tag@sha256:...'. The tag in",
+        "the first pattern stops at '@' so that those pins match only the second one and are not also read",
+        "as a tag with the digest glued onto it."
       ]
     },
     {
