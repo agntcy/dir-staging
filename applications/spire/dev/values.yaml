@@ -6,7 +6,7 @@ global:
     tools:
       kubectl:
         # renovate: datasource=docker depName=registry.k8s.io/kubectl
-        tag: "v1.37.3"
+        tag: "v1.38.0"
 
   installAndUpgradeHooks:
     enabled: false
@@ -17,7 +17,7 @@ global:
 spire-server:
   image:
     # renovate: datasource=docker depName=ghcr.io/spiffe/spire-server
-    tag: "1.16.0"
+    tag: "1.16.1"
 
   federation:
     enabled: true
@@ -36,7 +36,7 @@ spire-server:
     bash:
       image:
         # renovate: datasource=docker depName=cgr.dev/chainguard/bash
-        tag: "latest@sha256:8025e1eca3db5d56a2d9c36383ed7d58d474e2cd2eb1c6a8a4124811a3d89430"
+        tag: "latest@sha256:5b9737040fe5ddd9d39cdf11d2efe269c0cfb9079714dd0287ebc6d1eb8de29c"
 
 # This dev environment uses X.509 SPIFFE identities plus Dex/GitHub OIDC.
 # Disable the SPIRE OIDC discovery provider until upstream ships a helper image
@@ -44,7 +44,7 @@ spire-server:
 spire-agent:
   image:
     # renovate: datasource=docker depName=ghcr.io/spiffe/spire-agent
-    tag: "1.16.0"
+    tag: "1.16.1"
 
   # The chart hardcodes the digest of the bash image behind its helper
   # containers and only refreshes it on a chart release, so the image ages out
@@ -59,12 +59,12 @@ spire-agent:
   socketAlternate:
     image:
       # renovate: datasource=docker depName=cgr.dev/chainguard/bash
-      tag: "latest@sha256:8025e1eca3db5d56a2d9c36383ed7d58d474e2cd2eb1c6a8a4124811a3d89430"
+      tag: "latest@sha256:5b9737040fe5ddd9d39cdf11d2efe269c0cfb9079714dd0287ebc6d1eb8de29c"
 
   fsGroupFix:
     image:
       # renovate: datasource=docker depName=cgr.dev/chainguard/bash
-      tag: "latest@sha256:8025e1eca3db5d56a2d9c36383ed7d58d474e2cd2eb1c6a8a4124811a3d89430"
+      tag: "latest@sha256:5b9737040fe5ddd9d39cdf11d2efe269c0cfb9079714dd0287ebc6d1eb8de29c"
 
 spiffe-oidc-discovery-provider:
   enabled: false
