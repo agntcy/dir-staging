@@ -93,7 +93,7 @@ authServer:
   image:
     repository: ghcr.io/agntcy/oidc-gateway
     # renovate: datasource=docker depName=ghcr.io/agntcy/oidc-gateway
-    tag: v1.1.6
+    tag: v1.1.7
     pullPolicy: IfNotPresent
 
   config:
