@@ -17,7 +17,7 @@ global:
 spire-server:
   image:
     # renovate: datasource=docker depName=ghcr.io/spiffe/spire-server
-    tag: "1.16.0"
+    tag: "1.17.0"
 
   federation:
     enabled: true
@@ -44,7 +44,7 @@ spire-server:
 spire-agent:
   image:
     # renovate: datasource=docker depName=ghcr.io/spiffe/spire-agent
-    tag: "1.16.0"
+    tag: "1.17.0"
 
   # The chart hardcodes the digest of the bash image behind its helper
   # containers and only refreshes it on a chart release, so the image ages out
