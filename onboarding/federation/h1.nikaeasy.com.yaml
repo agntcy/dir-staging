@@ -1,0 +1,5 @@
+className: dir-spire
+trustDomain: h1.nikaeasy.com
+bundleEndpointURL: https://spire.h1.nikaeasy.com
+bundleEndpointProfile:
+  type: https_web
